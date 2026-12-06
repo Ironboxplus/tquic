@@ -1389,6 +1389,12 @@ pub struct PathStats {
     /// Roundtrip time variation in microseconds.
     pub rttvar: u64,
 
+    /// The most recent roundtrip time sample in microseconds (RFC 9002
+    /// Section 5.1 `latest_rtt`): the initial RTT until the first sample.
+    /// Unlike `srtt` it follows a change at once, which on a path that only
+    /// carries the occasional PING would take `srtt` a dozen samples.
+    pub latest_rtt: u64,
+
     /// Whether the congestion controller is in slow start status.
     pub in_slow_start: bool,
 
